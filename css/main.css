@@ -1,249 +1,895 @@
+/* ==========================================================================
+   Tokens — palette of the PDF resume, system fonts only
+   ========================================================================== */
 :root {
-  font-size: 18px;
-  height: 100%;
-}
+  --ink: #1c2230;
+  --muted: #4f5868;
+  --faint: #666f7f; /* ≥ 4.5:1 on white, page and accent backgrounds (WCAG AA) */
+  --accent: #2457d6;
+  --accent-bg: #eef3ff;
+  --bg: #f6f7fa;
+  --surface: #ffffff;
+  --line: #e3e7ee;
+  --shadow: 0 1px 2px rgba(28, 34, 48, 0.04), 0 4px 16px rgba(28, 34, 48, 0.05);
 
-html {
-  background-color: #F3F4F6;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono',
+    monospace;
+
+  --radius: 14px;
+  --gap: 20px;
+  --top: 32px;
+
+  color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  html {
-    color: #fff;
-    background-color: #1f1f1f;
+  :root {
+    --ink: #e8ebf1;
+    --muted: #b0b7c4;
+    --faint: #848d9d;
+    --accent: #7ea2ff;
+    --accent-bg: rgba(126, 162, 255, 0.12);
+    --bg: #0f1218;
+    --surface: #171b23;
+    --line: #262c37;
+    --shadow: none;
   }
 }
 
-body {
-  font-family: Arial, sans-serif;
-  padding: 0.51rem;
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-pre {
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+
+body {
   margin: 0;
 }
 
 h1,
-h2 {
-  margin: 0 0 0.5rem 0;
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.15em;
+}
+
+li + li {
+  margin-top: 0.35em;
+}
+
+li::marker {
+  color: var(--accent);
 }
 
 address {
   font-style: normal;
 }
 
-.bio,
-.skills,
-.description,
-.experience,
-.education {
-  border-radius: 10px;
-  background-color: #fff;
-  padding: 1rem;
-  box-shadow: 1px 1px 3px 0px rgba(0, 0, 0, 0.2);
-
-  @media (prefers-color-scheme: dark) {
-    background-color: #28292a;
-  }
+abbr[title] {
+  text-decoration: underline dotted var(--faint);
+  text-underline-offset: 3px;
+  cursor: help;
 }
 
-.main {
-  display: grid;
-  grid-template-columns: 300px auto;
-  grid-template-rows: 440px auto;
-  gap: 0.5rem;
-  grid-template-areas:
-    'bio description'
-    '. experience'
-    'skills experience'
-    'skills experience'
-    '. education';
-
-  @media (width < 1025px) {
-    grid-template-columns: auto;
-    grid-template-rows: auto auto;
-    grid-template-areas:
-      'bio'
-      'skills'
-      'experience'
-      'description '
-      'education';
-  }
+.nowrap {
+  white-space: nowrap;
 }
 
-.bio {
-  grid-area: bio;
-  @media (width < 1025px) {
-    padding: 1rem 1rem 0.3rem 1rem;
-  }
+::selection {
+  background: var(--accent);
+  color: #fff;
 }
 
-.skill {
-  grid-area: skills;
-
-}
-
-.skill-list {
-  display: flex;
-  flex-flow: row wrap;
-  gap: 0.3rem;
-}
-
-.skill {
-  color: #DA4AEE;
-  background-color: #fcf3ff;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
   border-radius: 4px;
-  padding: 0.3rem 0.5rem;
-  font-size: 14px;
+}
 
-  @media (prefers-color-scheme: dark) {
-    color: gold;
-    background-color: transparent;
-    border: 1px solid gold;
+/* Result highlight inside text, as .res in the PDF resume */
+.res {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--top) 24px 64px;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+/* The sidebar stays put: sticky offset equals the page's top padding,
+   so it never shifts when the page starts scrolling. */
+.sidebar {
+  position: sticky;
+  top: var(--top);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+/* Short screens: tighten the sidebar so it still fits */
+@media (min-width: 960px) and (max-height: 820px) {
+  :root {
+    --top: 20px;
   }
+
+  .sidebar .card {
+    padding: 22px 24px;
+  }
+
+  .profile-photo {
+    width: 76px;
+    height: 76px;
+    margin-bottom: 12px;
+  }
+
+  .contact-info {
+    gap: 6px;
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+}
+
+@media (width < 960px) {
+  .page {
+    grid-template-columns: 1fr;
+    padding: 16px 12px 40px;
+    gap: 14px;
+  }
+
+  .sidebar {
+    position: static;
+    gap: 14px;
+  }
+
+  .content {
+    gap: 14px;
+  }
+
+  .card {
+    padding: 22px 20px;
+  }
+}
+
+/* ==========================================================================
+   Section heading — small caps, accent, thin rule (as in the resume)
+   ========================================================================== */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ==========================================================================
+   Profile
+   ========================================================================== */
+.profile {
+  position: relative;
+}
+
+.lang-switch {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.lang-switch a,
+.lang-switch span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px; /* comfortable tap target */
+  padding: 2px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang-switch a:hover {
+  color: var(--ink);
+}
+
+.lang-switch [aria-current] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.profile-photo {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  margin-bottom: 16px;
+}
+
+.name {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.position {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
 }
 
 .contact-info {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-
-}
-
-.contact-info div {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.description {
-  grid-area: description;
-}
-
-.description pre {
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
   font-size: 16px;
-  font-family: inherit;
 }
 
-.experience {
-  grid-area: experience;
-}
-
-.hr {
-  margin: 1rem 0;
-}
-
-.job-head {
-  margin-bottom: 0.5rem;
-}
-
-.job-head__line {
+.contact-row {
   display: flex;
-  justify-content: space-between;
-
-  @media (width < 1025px) {
-    flex-flow: column wrap;
-    gap: 0.5rem;
-  }
-}
-.job-head__title {
-  display: flex;
-  justify-content: space-between;
-}
-
-.inline {
-  flex-flow: row nowrap;
-}
-
-.job-head__line+.job-head__line {
-  margin-top: 0.3rem;
-}
-
-.job-head__line .skill-set,
-.job-head__line div {
-  display: flex;
-  flex-flow: row wrap;
   align-items: center;
-  gap: 0.3rem;
+  gap: 10px;
+  min-width: 0;
+  color: var(--muted);
 }
 
-.education {
-  grid-area: education;
+.contact-row a {
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.profile {
-  display: flex;
-  flex-flow: row wrap;
-  margin: 0;
-  gap: 0.5rem;
-
-  @media (width < 420px) {
-    justify-content: center;
-  }
-}
-
-.profile-photo {
-  width: 120px;
-  height: 120px;
-  border-radius: 10px;
-  margin-bottom: 1rem;
+.contact-row a:hover {
+  color: var(--accent);
 }
 
 .icon {
-  color: #000;
-  width: 22px;
-  height: 22px;
-
-  @media (prefers-color-scheme: dark) {
-    color: inherit;
-  }
+  flex: none;
+  width: 19px;
+  height: 19px;
+  color: var(--faint);
 }
 
-.text-small {
-  font-size: 14px;
-}
-
-.text-grey {
-  color: #948d8d;
-
-  @media (prefers-color-scheme: dark) {
-    color: #b1aaaa;
-  }
-}
-.contact-block {
-  @media (width < 1025px) {
-    padding: 0.7rem 0;
-  }
-}
-.link {
+/* Download PDF */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
   text-decoration: none;
-  position: relative;
-  color: #0b57d0;
-  line-height: 21px;
-
-  @media (prefers-color-scheme: dark) {
-    color: #a8c7fa;
-  }
+  transition: filter 0.15s, transform 0.15s;
 }
 
-.link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background-color: #0b57d0;
-  transition: width 0.3s ease, left 0.3s ease;
+.btn:hover {
+  filter: brightness(1.08);
 }
 
-.link:hover::after {
-  width: 100%;
-  left: 0;
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
 }
 
 @media (prefers-color-scheme: dark) {
-  .link::after {
-    background-color: #a8c7fa;
+  .btn {
+    color: #0f1218;
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-ghost {
+    color: var(--accent);
+  }
+}
+
+/* ==========================================================================
+   Gate pages — root language chooser (no-JS fallback) and 404
+   ========================================================================== */
+.gate {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.gate-card {
+  width: min(100%, 420px);
+  text-align: center;
+}
+
+.gate-card .profile-photo {
+  margin-inline: auto;
+}
+
+.gate-code {
+  font-family: var(--mono);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.gate-text {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.gate-links {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.gate-links .btn {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   Tags (skills / stack) — monospace, as in the resume
+   ========================================================================== */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1;
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Summary
+   ========================================================================== */
+.summary {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.summary-note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 16.5px;
+}
+
+/* ==========================================================================
+   Skills — grouped, label column + tags
+   ========================================================================== */
+.skills {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 16px 20px;
+  margin: 0;
+}
+
+.skills dt {
+  padding-top: 5px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.skills dd {
+  margin: 0;
+}
+
+.skills .tag {
+  font-size: 13.5px;
+}
+
+@media (width < 760px) {
+  .skills {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .skills dd + dt {
+    margin-top: 10px;
+  }
+}
+
+/* ==========================================================================
+   KPI cards
+   ========================================================================== */
+.kpis {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kpi {
+  padding: 16px 16px 14px;
+  border-radius: 12px;
+  background: var(--accent-bg);
+}
+
+.kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-label {
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (width < 1180px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 480px) {
+  .kpis {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .kpi {
+    display: grid;
+    grid-template-columns: 7.2em 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .kpi-value {
+    font-size: 20px;
+  }
+
+  .kpi-label {
+    margin-top: 0;
+    font-size: 14.5px;
+  }
+}
+
+/* ==========================================================================
+   Experience — timeline
+   ========================================================================== */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.job {
+  position: relative;
+  padding-left: 28px;
+  padding-bottom: 34px;
+}
+
+.job + .job {
+  margin-top: 0;
+}
+
+.job::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 12px;
+  bottom: -12px;
+  width: 1px;
+  background: var(--line);
+}
+
+.job:last-child {
+  padding-bottom: 0;
+}
+
+.job:last-child::before {
+  display: none;
+}
+
+.job::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+}
+
+.job:first-child::after {
+  background: var(--accent);
+}
+
+.job-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+}
+
+.job-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.job-title a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.job-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.job-date {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.company {
+  color: var(--accent);
+}
+
+.aka {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--faint);
+}
+
+.job-meta {
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--faint);
+}
+
+.job-lead {
+  color: var(--ink);
+}
+
+.job-body li + li {
+  margin-top: 0.55em;
+}
+
+.job-body {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.job-body > * + * {
+  margin-top: 10px;
+}
+
+.job-body ul {
+  list-style: disc;
+}
+
+.job-body b,
+.job-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.job .tags {
+  margin-top: 14px;
+}
+
+.job .tag,
+.project .tag {
+  font-size: 13px;
+  padding: 6px 9px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+/* ==========================================================================
+   Pet projects
+   ========================================================================== */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+.project:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.project-name {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.project-desc {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 16.5px;
+}
+
+.project .tags {
+  margin-top: 14px;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.project-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.project-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* GitHub (source) link as an icon, pushed to the right edge of the card */
+.project-links {
+  align-items: center;
+}
+
+.project-links .icon-link {
+  display: inline-flex;
+  margin-left: auto;
+  padding: 4px;
+  border-radius: 8px;
+  color: var(--faint);
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.project-links .icon-link:hover {
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.project-links .icon-link .icon {
+  width: 24px;
+  height: 24px;
+  color: inherit;
+}
+
+@media (width < 760px) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Education
+   ========================================================================== */
+.education-degree {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.education-school {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.langs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 20px;
+  margin: 0;
+  font-size: 17px;
+}
+
+.langs dt {
+  font-weight: 600;
+}
+
+.langs dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (width < 760px) {
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ==========================================================================
+   Inline links
+   ========================================================================== */
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+
+.link:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* ==========================================================================
+   Motion & print
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .content .card {
+    animation: rise 0.5s ease both;
+  }
+
+  .content .card:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+
+  .content .card:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+@media print {
+  :root {
+    --bg: #fff;
+    --shadow: none;
+  }
+
+  html {
+    font-size: 11pt;
+  }
+
+  .page {
+    grid-template-columns: 220px 1fr;
+    padding: 0;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .lang-switch,
+  .btn {
+    display: none;
+  }
+
+  .card {
+    border: none;
+    padding: 0 0 16px;
   }
 }

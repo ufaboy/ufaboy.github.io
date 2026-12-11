@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+  Template for the social preview images (og:image), 1200×630.
+  Render with Chrome (see AGENTS.md → "Preview images"):
+    chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=img/og-en.png "file:///…/tools/og-image.html?lang=en"
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        background: #f6f7fa;
+        color: #1c2230;
+        display: flex;
+        align-items: center;
+        padding: 0 88px;
+        position: relative;
+      }
+      body::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 14px;
+        background: #2457d6;
+      }
+      .card {
+        display: flex;
+        align-items: center;
+        gap: 56px;
+        width: 100%;
+      }
+      img {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 6px solid #fff;
+        box-shadow: 0 0 0 2px #e3e7ee, 0 12px 32px rgba(28, 34, 48, 0.12);
+        flex: none;
+      }
+      h1 { font-size: 78px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+      .title { margin-top: 18px; font-size: 40px; font-weight: 600; color: #2457d6; }
+      .sub { margin-top: 14px; font-size: 30px; color: #4f5868; }
+      .url {
+        position: absolute;
+        right: 88px;
+        bottom: 52px;
+        font-size: 26px;
+        font-weight: 600;
+        color: #2457d6;
+        font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <img src="../img/avatar.webp" alt="" />
+      <div>
+        <h1 id="name"></h1>
+        <p class="title" id="title"></p>
+        <p class="sub" id="sub"></p>
+      </div>
+    </div>
+    <div class="url" id="url"></div>
+    <script>
+      const t = {
+        en: {
+          name: 'Azat Kashapov',
+          title: 'Senior Full-Stack & AI Engineer',
+          sub: 'Production AI agents & LLM apps · Python · TypeScript',
+          url: 'ufaboy.github.io/en',
+        },
+        ru: {
+          name: 'Азат Кашапов',
+          title: 'Senior Fullstack-разработчик · AI',
+          sub: 'AI-агенты и LLM · Python · TypeScript',
+          url: 'ufaboy.github.io/ru',
+        },
+      }[new URLSearchParams(location.search).get('lang') || 'en'];
+      for (const k in t) document.getElementById(k).textContent = t[k];
+    </script>
+  </body>
+</html>

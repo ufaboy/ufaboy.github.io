@@ -1,51 +1,61 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en" itemtype="https://schema.org/Person">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Azat Kashapov</title>
-    <link rel="stylesheet" href="css/main.css" />
+    <title>Azat Kashapov — Senior Full-Stack &amp; AI Engineer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Send the visitor to their language version; the links below are the fallback without JS.
+      location.replace(navigator.language && navigator.language.toLowerCase().startsWith('ru') ? '/ru/' : '/en/');
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang="en" href="https://ufaboy.github.io/en/" />
+    <link rel="alternate" hreflang="ru" href="https://ufaboy.github.io/ru/" />
+    <link rel="alternate" hreflang="x-default" href="https://ufaboy.github.io/" />
+    <link rel="stylesheet" href="/css/main.css" />
     <meta
       name="description"
-      content="Azat Kashapov's professional portfolio - an experienced Software Engineer specializing in Frontend technologies including Vue, TypeScript, and Tailwind CSS. Discover my skills, projects, and work history in developing high-quality web applications and solutions."
+      content="Azat Kashapov, senior full-stack engineer (8+ years) building production AI agents and web products: Python, LangGraph, TypeScript, Vue, React, Laravel."
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta property="og:title" content="Azat Kashapov - Frontend Engineer" />
+    <meta property="og:title" content="Azat Kashapov — Senior Full-Stack &amp; AI Engineer" />
     <meta property="og:type" content="profile" />
-    <meta property="og:url" content="https://ufaboy.github.io" />
-    <meta
-      property="og:image"
-      content="https://ufaboy.github.io/img/avatar.webp"
-    />
+    <meta property="og:url" content="https://ufaboy.github.io/" />
+    <meta property="og:image" content="https://ufaboy.github.io/img/og-en.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Azat Kashapov — Senior Full-Stack &amp; AI Engineer" />
     <meta
       property="og:description"
-      content="Experienced Frontend developer specializing in Vue and Nuxt."
+      content="Production AI agents &amp; LLM apps · Python · TypeScript. 8+ years in web development."
     />
-    <meta property="og:locale" content="en_EN" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
     <meta property="profile:first_name" content="Azat" />
     <meta property="profile:last_name" content="Kashapov" />
-    <meta name="theme-color" content="#fafafa" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:site" content="@ufaboy" />
-    <meta name="twitter:url" content="https://ufaboy.github.io" />
-    <meta name="twitter:title" content="Azat Kashapov - Frontend Engineer" />
+    <meta name="theme-color" content="#f6f7fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1218" media="(prefers-color-scheme: dark)" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Azat Kashapov — Senior Full-Stack &amp; AI Engineer" />
     <meta
       name="twitter:description"
-      content="Experienced Frontend developer specializing in Vue and Nuxt."
+      content="Production AI agents &amp; LLM apps · Python · TypeScript. 8+ years in web development."
     />
-    <meta
-      name="twitter:image"
-      content="https://ufaboy.github.io/img/avatar.webp"
-    />
-    <meta name="twitter:image:alt" content="Azat Kashapov" />
+    <meta name="twitter:image" content="https://ufaboy.github.io/img/og-en.png" />
+    <meta name="twitter:image:alt" content="Azat Kashapov — Senior Full-Stack &amp; AI Engineer" />
   </head>
 
   <body>
-    <script>
-      if (navigator.language.startsWith('ru')) {
-        window.location.href = 'ru';
-      } else {
-        window.location.href = 'en';
-      }
-    </script>
+    <main class="gate">
+      <div class="card gate-card">
+        <img src="/img/avatar.webp" alt="" class="profile-photo" width="96" height="96" />
+        <h1 class="name">Azat Kashapov</h1>
+        <p class="position">Senior Full-Stack &amp; AI Engineer</p>
+        <nav class="gate-links" aria-label="Language">
+          <a class="btn" href="/en/" hreflang="en">English version</a>
+          <a class="btn btn-ghost" href="/ru/" hreflang="ru" lang="ru">Русская версия</a>
+        </nav>
+      </div>
+    </main>
   </body>
 </html>

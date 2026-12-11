@@ -4,3 +4,8 @@
 node_modules
 dist
 .cache
+
+# Agent instructions: local only, may contain private notes
+AGENTS.md
+CLAUDE.md
+.claude/

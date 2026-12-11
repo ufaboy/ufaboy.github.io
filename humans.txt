@@ -1,15 +1,14 @@
-# humanstxt.org/
-# The humans responsible & technology colophon
+/* TEAM */
+Developer: Azat Kashapov
+Role: Senior Full-Stack & AI Engineer
+Site: https://ufaboy.github.io
+GitHub: https://github.com/ufaboy
+LinkedIn: https://www.linkedin.com/in/azat-kashapov
+Telegram: https://t.me/ufaboy
 
-# TEAM
-
-    <name> -- <role> -- <twitter>
-
-# THANKS
-
-    <name>
-
-# TECHNOLOGY COLOPHON
-
-    CSS3, HTML5
-    Apache Server Configs, jQuery, Modernizr, Normalize.css
+/* SITE */
+Last update: 2026/12/11
+Languages: English, Russian
+Standards: HTML5, CSS3
+Components: none, no frameworks, no build step, system fonts only
+Hosting: GitHub Pages
