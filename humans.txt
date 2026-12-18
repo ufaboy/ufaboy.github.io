@@ -7,7 +7,7 @@ LinkedIn: https://www.linkedin.com/in/azat-kashapov
 Telegram: https://t.me/ufaboy
 
 /* SITE */
-Last update: 2026/12/11
+Last update: 2026/12/18
 Languages: English, Russian
 Standards: HTML5, CSS3
 Components: none, no frameworks, no build step, system fonts only
