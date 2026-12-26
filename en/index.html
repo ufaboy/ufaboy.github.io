@@ -232,6 +232,7 @@
                     descriptions, captions, photo classification and ordering, duplicate detection and image
                     enhancement. Split work between vision models, classic computer vision and rules to control
                     quality, cost and speed. Deployed on GCP with Terraform.
+                    <span class="res">Listing preparation dropped from 30 to 2 minutes, with 59,500 listings processed.</span>
                   </li>
                   <li>
                     <b>Monitoring &amp; EventScout</b> — booking-pace anomaly detection combining four signals,
@@ -281,9 +282,10 @@
                 </p>
                 <ul>
                   <li>
-                    <b>Subscription dashboard</b> — account area, Stripe checkout, charts, data tables, i18n
-                    with RTL (Arabic, Hebrew); funnels and A/B tests in PostHog, web-to-app deep links.
-                    <span class="res">UI improvements alone raised checkout conversion by 55%.</span>
+                    <b>Subscription dashboard</b> — account area, Stripe checkout, charts, data tables,
+                    18 languages with RTL (Arabic, Hebrew); funnels and A/B tests in PostHog, web-to-app deep links.
+                    <span class="res">UI improvements alone raised checkout conversion by 55%; load time dropped
+                      from 1.5 to 0.4 seconds, payment errors and duplicates by 62%.</span>
                   </li>
                   <li>
                     Built a Chrome VPN extension bringing the mobile app experience to the browser, and
@@ -342,6 +344,8 @@
                     <b>Perspektiva24</b> — CRM for a network of real estate agencies: large part of the Vue 2
                     frontend; Yandex Maps, IP telephony and call recording storage; maintained a Yii2 backend
                     handling 100k+ requests a day, focusing on query optimization and lower resource usage.
+                    <span class="res">Cut heavy SQL queries from 320 to 15 seconds and average API response time from
+                      1 second to 400 ms.</span>
                   </li>
                   <li>
                     <b>Service marketplace CRM</b> (lr-service.su) — connects customers with repair and
